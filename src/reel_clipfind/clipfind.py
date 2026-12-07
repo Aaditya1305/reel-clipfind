@@ -67,7 +67,7 @@ def _windows(segments, min_s, max_s):
 
 
 def _heuristic_rank(transcript, count, min_s, max_s):
-    segs = transcript["segments"]
+    segs = sorted(transcript["segments"], key=lambda segment: segment["start"])
     wins = _windows(segs, min_s, max_s)
     scored = []
     for w in wins:

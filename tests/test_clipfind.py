@@ -117,6 +117,20 @@ def test_find_clips_no_overlap_over_half():
             assert inter <= 0.5 * shorter
 
 
+@pytest.mark.parametrize("order", [(0, 1, 2), (2, 0, 1), (1, 0, 2)])
+def test_find_clips_orders_segments_without_mutating_input(order):
+    ordered = segs((10, "Opening line."), (10, "Middle line."),
+                   (10, "Closing line."))
+    segments = [ordered["segments"][i] for i in order]
+    original = [dict(segment) for segment in segments]
+
+    result = find_clips({"segments": segments}, min_seconds=30, max_seconds=30)
+
+    assert result == find_clips(ordered, min_seconds=30, max_seconds=30)
+    assert result["clips"][0]["evidence"] == "Opening line. Middle line. Closing line."
+    assert segments == original
+
+
 def test_find_clips_empty_segments_raises():
     with pytest.raises(RuntimeError, match="no transcript segments"):
         find_clips({"segments": []})

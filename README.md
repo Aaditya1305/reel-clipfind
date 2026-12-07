@@ -57,6 +57,7 @@ reel-clipfind examples/transcript.json --min-seconds 20 --max-seconds 30 --out c
 ```
 
 The transcript file is `{"segments": [{"start", "end", "text"}, ...]}`.
+Candidate windows use segments in start-time order, even if the input is shuffled.
 
 ## How it scores
 
