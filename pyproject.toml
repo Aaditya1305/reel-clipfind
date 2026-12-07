@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reel-clipfind"
+version = "0.1.0"
+description = "Rank the best clip windows in a long video from its transcript — hook, emotion, value, shareability, no LLM, no key"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{name = "Naman Kumar Chotia", email = "namankumarchotia@gmail.com"}]
+keywords = ["clip finder", "transcript clips", "reel clips",
+            "short video clips", "viral moments", "hook detection",
+            "video transcript", "clip ranking", "youtube shorts clips",
+            "tiktok clips", "instagram reels", "content repurposing",
+            "long video to shorts", "clip selection", "video editing"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Text Processing",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/namankumarchotia-jpg/reel-clipfind"
+Repository = "https://github.com/namankumarchotia-jpg/reel-clipfind"
+Issues = "https://github.com/namankumarchotia-jpg/reel-clipfind/issues"
+
+[project.scripts]
+reel-clipfind = "reel_clipfind.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
