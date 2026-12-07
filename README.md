@@ -14,8 +14,10 @@ returned.
 
 ## Install
 
+Not on PyPI yet — install from GitHub:
+
 ```bash
-pip install reel-clipfind
+pip install git+https://github.com/namankumarchotia-jpg/reel-clipfind.git
 ```
 
 ## Example
