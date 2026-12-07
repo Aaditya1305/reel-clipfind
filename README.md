@@ -44,6 +44,18 @@ print(score_text("Stop doing this with your money. Nobody tells you the truth.")
 # {'hook': 8, 'emotion': 0, 'value': 4, 'shareability': 3}
 ```
 
+`examples/transcript-cooking.json` is a second hand-written
+transcript: a cooking video, 8 segments, 90 seconds. Point the same
+example at it to see the ranking on different subject matter:
+
+```python
+transcript = json.load(open("examples/transcript-cooking.json"))
+result = find_clips(transcript, count=3)
+# clip-01 0.0-46.0s 7.6 Stop making this mistake with your pasta.
+# clip-02 58.0-80.0s 6.9 Imagine your guests taking the first bite and going quiet.
+# clip-03 23.0-69.0s 6.2 Here is the first step.
+```
+
 Each clip also carries `hook`, `reason`, `retention`, and
 `evidence` (the transcript text of that window), and the result
 carries a `debate` string that says, in plain words, how the

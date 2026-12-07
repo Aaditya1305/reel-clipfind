@@ -11,6 +11,7 @@ from reel_clipfind.clipfind import _heuristic_rank, _windows
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = ROOT / "examples" / "transcript.json"
+COOKING_EXAMPLE = ROOT / "examples" / "transcript-cooking.json"
 
 
 def segs(*pairs):
@@ -144,6 +145,18 @@ def test_find_clips_too_short_transcript_raises():
 def test_find_clips_ids_are_sequential():
     r = find_clips(json.loads(EXAMPLE.read_text()), count=3)
     assert [c["id"] for c in r["clips"]] == ["clip-01", "clip-02", "clip-03"]
+
+
+def test_cooking_example_ranks_at_least_one_clip():
+    """The second hand-written example (cooking, 8 segments, 90s)
+    also ranks clips — same guarantee as the first one."""
+    transcript = json.loads(COOKING_EXAMPLE.read_text())
+    assert 6 <= len(transcript["segments"]) <= 8
+    r = find_clips(transcript, count=3)
+    assert r["clips"]
+    overalls = [c["scores"]["overall"] for c in r["clips"]]
+    assert overalls == sorted(overalls, reverse=True)
+    assert all(c["evidence"] for c in r["clips"])
 
 
 # --- CLI ---
